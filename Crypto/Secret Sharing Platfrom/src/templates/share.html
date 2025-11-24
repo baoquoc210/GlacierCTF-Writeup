@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block nav %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}">Secret Sharing Platform</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2>Secret Sharing</h2>
+        <p>Welcome to the secret sharing platform! Here you can securely share secrets.</p>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="alert alert-info">
+                    {% for message in messages %}
+                        {{ message }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Share a Secret</h5>
+                <p class="card-text">Use this platform to securely share your secrets with others.</p>
+                <textarea class="form-control mb-3" rows="4" placeholder="Enter your secret here..."></textarea>
+                <button class="btn btn-primary">Share Secret</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

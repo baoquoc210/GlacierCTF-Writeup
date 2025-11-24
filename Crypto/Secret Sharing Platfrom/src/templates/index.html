@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block nav %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}">Secret Sharing Platform</a>
+        <div class="navbar-nav ms-auto">
+            {% if current_user.is_authenticated %}
+                <a class="nav-link" href="{{ url_for('secrets') }}">My Secrets</a>
+                <a class="nav-link" href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a class="nav-link" href="{{ url_for('login') }}">Login</a>
+                <a class="nav-link" href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h1 class="display-4">Secret Sharing Platform</h1>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="alert alert-info">
+                    {% for message in messages %}
+                        {{ message }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% if current_user.is_authenticated %}
+            <p class="lead">Welcome back, {{ current_user.email }}!</p>
+            <p>You can now access <a href="{{ url_for('secrets') }}">your secrets</a> and enroll new HOTP/TOTP tokens.</p>
+        {% else %}
+            <p class="lead">Welcome to the Secret Sharing Platform</p>
+            <p>Please <a href="{{ url_for('login') }}">login</a> or <a href="{{ url_for('register') }}">register</a> to access the platform.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

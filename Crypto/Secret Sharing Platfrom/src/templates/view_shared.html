@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+
+{% block nav %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}">Secret Sharing Platform</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="{{ url_for('index') }}">Home</a>
+        </div>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-share"></i> Shared Secret</h5>
+            </div>
+            <div class="card-body text-center">
+                <h3 class="text-muted mb-2">{{ secret.name }}</h3>
+                <div class="alert alert-light border">
+                    <h1 class="display-4 mb-0 font-monospace">{{ token_value }}</h1>
+                </div>
+                
+                <div class="mb-3">
+                    <small class="text-muted">
+                        <i class="fas fa-clock"></i> 
+                        Token Type: <strong>{{ secret.token_type.upper() }}</strong>
+                    </small>
+                </div>
+                
+                {% if secret.token_type == 'totp' %}
+                <div class="mb-3">
+                    <small class="text-muted">
+                        <i class="fas fa-sync"></i> 
+                        This TOTP code refreshes every 30 seconds
+                    </small>
+                </div>
+                {% else %}
+                <div class="mb-3">
+                    <small class="text-muted">
+                        <i class="fas fa-hashtag"></i> 
+                        This HOTP code is single-use
+                    </small>
+                </div>
+                {% endif %}
+                
+                <div class="alert alert-warning">
+                    <small>
+                        <i class="fas fa-exclamation-triangle"></i>
+                        This share link expires on <strong>{{ expires_at.strftime('%Y-%m-%d at %H:%M UTC') }}</strong>
+                    </small>
+                </div>
+                
+                <button class="btn btn-outline-secondary" onclick="copyToClipboard('{{ token_value }}')">
+                    <i class="fas fa-copy"></i> Copy Code
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(function() {
+        // Show success feedback
+        const btn = event.target;
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        btn.classList.remove('btn-outline-secondary');
+        btn.classList.add('btn-success');
+        
+        setTimeout(function() {
+            btn.innerHTML = originalText;
+            btn.classList.remove('btn-success');
+            btn.classList.add('btn-outline-secondary');
+        }, 2000);
+    });
+}
+</script>
+{% endblock %}

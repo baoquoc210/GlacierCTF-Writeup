@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+
+{% block nav %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}">Secret Sharing Platform</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="{{ url_for('register') }}">Register</a>
+        </div>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2>Login</h2>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="alert alert-info">
+                    {% for message in messages %}
+                        {{ message }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <form method="POST">
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="password" required>
+            </div>
+            {% if needs_2fa %}
+            <div class="mb-3">
+                <label for="otp_code" class="form-label">2FA Code</label>
+                <input type="text" class="form-control" id="otp_code" name="otp_code" 
+                       placeholder="Enter 6-digit code" maxlength="6" pattern="[0-9]{6}" required>
+                <small class="form-text text-muted">Enter the code from your authenticator app</small>
+            </div>
+            {% endif %}
+            <button type="submit" class="btn btn-primary">Login</button>
+            <a href="{{ url_for('register') }}" class="btn btn-link">Don't have an account? Register</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "layout.html" %}
+
+{% block nav %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}">Secret Sharing Platform</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="{{ url_for('secrets') }}">My Secrets</a>
+            <a class="nav-link" href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="d-flex align-items-center mb-4">
+            <a href="{{ url_for('secrets') }}" class="btn btn-outline-secondary me-3">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+            <h2>Enroll New Secret</h2>
+        </div>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="alert alert-danger">
+                    {% for message in messages %}
+                        {{ message }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <div class="card">
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Secret Name</label>
+                        <input type="text" class="form-control" id="name" name="name" 
+                               placeholder="e.g., Google, GitHub, etc." required>
+                        <small class="form-text text-muted">A friendly name to identify this secret</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="token_type" class="form-label">Token Type</label>
+                        <select class="form-select" id="token_type" name="token_type" required>
+                            <option value="">Select token type</option>
+                            <option value="totp">TOTP (Time-based One-Time Password)</option>
+                            <option value="hotp">HOTP (HMAC-based One-Time Password)</option>
+                        </select>
+                        <small class="form-text text-muted">
+                            TOTP generates codes based on time, HOTP generates codes based on a counter
+                        </small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="secret_key" class="form-label">Secret Key</label>
+                        <input type="text" class="form-control" id="secret_key" name="secret_key" 
+                               placeholder="Base32 encoded secret (e.g., JBSWY3DPEHPK3PXP)" required>
+                        <small class="form-text text-muted">
+                            The Base32 encoded secret provided by your authenticator service
+                        </small>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Enroll Secret
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <div class="card bg-light">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-info-circle"></i> How to get your secret key</h6>
+                </div>
+                <div class="card-body">
+                    <ol>
+                        <li>When setting up 2FA, scan the QR code with your authenticator app</li>
+                        <li>Look for an option to "view secret key" or "manual entry"</li>
+                        <li>Copy the Base32 encoded secret (usually 32 characters)</li>
+                        <li>Paste it in the Secret Key field above</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
