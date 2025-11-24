@@ -126,39 +126,6 @@ Each challenge folder typically contains:
 
 ---
 
-## Write‑up Naming Check
-
-Below is a quick cross‑check between **folder names** and the **challenge names used in the write‑ups**:
-
-| Folder                                         | Write‑up title / name                                          | Status / Notes                                                                 |
-|-----------------------------------------------|----------------------------------------------------------------|-------------------------------------------------------------------------------|
-| `Crypto/AES zippy`                            | “GlacierCTF 2025 – ‘AES zippy’ write‑up”                      | Matches folder name.                                                          |
-| `Crypto/C.M.P.R.W`                            | “GlacierCTF 2024 – C.M.P.R.W Write‑up”                        | Matches folder name.                                                          |
-| `Crypto/Introductory Crypto`                  | “GlacierCTF 2024 – AES (Authentic Engagement Solutions)”      | **Content name does not mention “Introductory Crypto”.**                      |
-| `Crypto/Noisy Neighbour`                      | “Noisy Neighbour – Writeup”                                   | Matches folder name.                                                          |
-| `Crypto/Secret Sharing Platfrom`              | “GlacierCTF 2025 – ‘Secret Sharing Platform’ Write‑up”        | Same challenge, but folder spells `Platfrom` vs `Platform` in the write‑up.  |
-| `Crypto/hypercube`                            | “GlacierCTF 2025 – hypercube (Crypto) Write‑up”               | Matches folder name.                                                          |
-| `Misc/findme v2`                              | “Glacier CTF – Misc: findme v2”                               | Matches folder name.                                                          |
-| `Misc/gitresethard`                           | “Git Reset Hard (Misc) – Beginner‑Friendly Write‑up”          | Matches concept; folder uses slug `gitresethard`.                             |
-| `Misc/Repo Viewer`                            | “GlacierCTF 2024 – Misc: Repo Viewer”                         | Matches folder name.                                                          |
-| `Misc/Repo Viewer Revenge`                    | “GlacierCTF 2024 – Repo Viewer Revenge (Misc)”                | Matches folder name.                                                          |
-| `Misc/RFC 1035`                               | “Challenge: ‘RFC 1035’ (GlacierCTF)”                          | Matches folder name.                                                          |
-| `Misc/typstmk`                                | “typstmk write‑up”                                            | Matches folder name.                                                          |
-| `Pwn/Writergate Warmup`                       | “Writergate Warmup – Beginner‑Friendly Writeup”               | Matches folder name.                                                          |
-| `Reverse/Introductory rev challenge`          | “Introductory Reverse Challenge Write‑Up”                     | Matches (minor `rev` vs `Reverse` wording).                                   |
-| `Reverse/Wisdom`                              | “Glacier CTF – Reverse: Wisdom (Write‑up)”                    | Matches folder name.                                                          |
-| `Reverse/guessy-timezones`                    | “Reverse: *guessy-timezones* Write‑up”                        | Matches folder name.                                                          |
-| `web/Glacier AI Store`                        | “Glacier AI Store – Beginner‑Friendly Write‑Up”               | Matches folder name.                                                          |
-| `web/Glacier Profiles`                        | “Glacier Profiles – Beginner‑Friendly Walkthrough”            | Matches folder name.                                                          |
-| `web/Glacier ToDo`                            | “Glacier TODO Web Challenge Writeup”                          | Matches concept (`ToDo` vs `TODO` is just capitalization).                    |
-
-If you want **strict** matching between folder names and the text in the write‑ups, the main ones to consider adjusting are:
-
-- `Crypto/Introductory Crypto` (write‑up still talks about “AES (Authentic Engagement Solutions)”)
-- `Crypto/Secret Sharing Platfrom` (folder typo vs “Platform” in the write‑up title)
-
----
-
 ## How to Use This Repo
 
 - Browse to a category (`Crypto/`, `Pwn/`, etc.).
